@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -13,20 +12,6 @@ class TopPage extends StatelessWidget {
   Future<void> _openUrl(String url) async {
     final uri = Uri.parse(url);
     await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-
-  /// 今見ているサイトの直下を開く。
-  /// ローカルは http://localhost:ポート/dailynotif/
-  /// 公開後は https://koukimori.github.io/portfolio/dailynotif/
-  String _appPage(String folder) {
-    if (!kIsWeb) {
-      return 'https://koukimori.github.io/portfolio/$folder/';
-    }
-    final base = Uri.base;
-    final path = base.path.endsWith('/') ? base.path : '${base.path}/';
-    return base
-        .replace(path: '$path$folder/', query: '', fragment: '')
-        .toString();
   }
 
   /// 角丸・固定サイズのアプリアイコン（Apps 行用）
@@ -145,21 +130,26 @@ class TopPage extends StatelessWidget {
                               Row(
                                 children: [
                                   SizedBox(width: 16),
-                                  // 各アプリは GitHub Pages 上の単独ページを開く
                                   _buildAppIcon(
                                     asset: 'assets/dayliNotif_logo.png',
-                                    onTap: () => _openUrl(_appPage('dailynotif')),
+                                    onTap: () {
+                                      Navigator.pushNamed(context, '/dailynotif');
+                                    },
                                   ),
                                   SizedBox(width: 10),
                                   _buildAppIcon(
                                     asset: 'assets/cycleSprout_logo.png',
-                                    onTap: () => _openUrl(_appPage('cyclesprout')),
+                                    onTap: () {
+                                      Navigator.pushNamed(context, '/cyclesprout');
+                                    },
                                   ),
                                   SizedBox(width: 10),
-                                  // そとたべは GitHub Pages の紹介サイトを開く
+                                  // そとたべだけ公開ページを開く
                                   _buildAppIcon(
                                     asset: 'assets/sototabe_logo.png',
-                                    onTap: () => _openUrl(_appPage('sototabe')),
+                                    onTap: () => _openUrl(
+                                      'https://koukimori.github.io/portfolio/sototabe/',
+                                    ),
                                   ),
                                 ],
                               ),

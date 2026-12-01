@@ -31,6 +31,15 @@
 
   <title>portfolio</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // 404 から戻したとき、起動前に /dailynotif などのアドレスを復元する
+    (function () {
+      var redirect = sessionStorage.getItem('portfolio-redirect');
+      if (!redirect) return;
+      sessionStorage.removeItem('portfolio-redirect');
+      history.replaceState(null, '', redirect);
+    })();
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
