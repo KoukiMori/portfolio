@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:portfolio/cyclesprout_screen.dart';
-import 'package:portfolio/dailynotif_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TopPage extends StatelessWidget {
@@ -132,30 +130,19 @@ class TopPage extends StatelessWidget {
                               Row(
                                 children: [
                                   SizedBox(width: 16),
+                                  // 各アプリは GitHub Pages 上の単独ページを開く
                                   _buildAppIcon(
                                     asset: 'assets/dayliNotif_logo.png',
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              DailyNotifScreen(),
-                                        ),
-                                      );
-                                    },
+                                    onTap: () => _openUrl(
+                                      'https://koukimori.github.io/portfolio/dailynotif/',
+                                    ),
                                   ),
                                   SizedBox(width: 10),
                                   _buildAppIcon(
                                     asset: 'assets/cycleSprout_logo.png',
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              CycleSproutScreen(),
-                                        ),
-                                      );
-                                    },
+                                    onTap: () => _openUrl(
+                                      'https://koukimori.github.io/portfolio/cyclesprout/',
+                                    ),
                                   ),
                                   SizedBox(width: 10),
                                   // そとたべは GitHub Pages の紹介サイトを開く

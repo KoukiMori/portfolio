@@ -64,7 +64,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          _getText(context, 'ポモドの草', 'Cycle Sprout'),
+          _getText(context, 'インプットの草', 'Cycle Sprout'),
           style: GoogleFonts.anton(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -95,7 +95,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _getText(context, 'ポモドの草', 'Cycle Sprout'),
+                            _getText(context, 'インプットの草', 'Cycle Sprout'),
                             style: GoogleFonts.anton(
                               fontSize: 26,
                               fontWeight: FontWeight.bold,
@@ -140,7 +140,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
                   Text(
                     _getText(
                       context,
-                      'ポモドーロテクニックで、あなたの集中力と生産性を最大限に引き出す「ポモドの草」',
+                      'ポモドーロテクニックで、あなたの集中力と生産性を最大限に引き出す「インプットの草」',
                       '“Cycle Sprout” maximizes your focus and productivity using the Pomodoro Technique.',
                     ),
                     style: GoogleFonts.anton(
@@ -166,7 +166,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
                   Text(
                     _getText(
                       context,
-                      '「ポモドの草」は、このポモドーロテクニックの理念に基づき、カスタマイズ可能なタイマーを通じて、作業と休憩の時間を効果的に管理し、日々のタスクを効率的にこなすための最適なツールです。\nシンプルで直感的なインターフェースで、どなたでも簡単に生産性向上を実感できます。\n私たちは、現代社会において集中力を維持することの難しさを理解しています。\nそのため、「ポモドの草」は、余計な機能を排除し、あなたの「集中」を最優先に設計されました。\n短い時間集中し、短い時間休憩するというサイクルを繰り返すことで、疲労を最小限に抑えながら、タスクへの深い集中力を維持できるようになります。\n独自のヒートマップ機能は、あなたの毎日の努力を「草」として視覚的に表現します。\nどれだけ作業時間を積み重ねたか、目標達成度はどのくらいか一目で確認でき、それがモチベーションとなり継続的な学習や作業の習慣化を強力にサポートします。\n日々の成長を視覚的に捉えることで、達成感を得ながら、自然と良い習慣を身につけることができるでしょう。',
+                      '「インプットの草」は、このポモドーロテクニックの理念に基づき、カスタマイズ可能なタイマーを通じて、作業と休憩の時間を効果的に管理し、日々のタスクを効率的にこなすための最適なツールです。\nシンプルで直感的なインターフェースで、どなたでも簡単に生産性向上を実感できます。\n私たちは、現代社会において集中力を維持することの難しさを理解しています。\nそのため、「インプットの草」は、余計な機能を排除し、あなたの「集中」を最優先に設計されました。\n短い時間集中し、短い時間休憩するというサイクルを繰り返すことで、疲労を最小限に抑えながら、タスクへの深い集中力を維持できるようになります。\n独自のヒートマップ機能は、あなたの毎日の努力を「草」として視覚的に表現します。\nどれだけ作業時間を積み重ねたか、目標達成度はどのくらいか一目で確認でき、それがモチベーションとなり継続的な学習や作業の習慣化を強力にサポートします。\n日々の成長を視覚的に捉えることで、達成感を得ながら、自然と良い習慣を身につけることができるでしょう。',
                       '“CycleSprout” is an optimal tool based on the philosophy of the Pomodoro Technique, allowing you to effectively manage your work and break times through a fully customizable timer, and efficiently complete your daily tasks.\nWith a simple and intuitive interface, anyone can easily experience improved productivity.\nWe understand how challenging it is to maintain focus in today’s world.\nThat’s why “CycleSprout” is designed with a focus-first mindset, eliminating unnecessary features so you can concentrate on what truly matters.\nBy repeating short cycles of focused work and brief breaks, you can maintain deep concentration on tasks while minimizing fatigue.\nOur unique heat map feature visually represents your daily efforts as growing “grass.”\nYou can instantly see how much time you’ve accumulated and how close you are to your goals — boosting motivation and helping you build consistent habits for study and work.\nBy visualizing your daily growth, you’ll gain a sense of achievement and naturally develop positive, productive habits over time.',
                     ),
                     style: GoogleFonts.anton(
@@ -343,7 +343,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
                   Text(
                     _getText(
                       context,
-                      '「ポモドの草」は、学生、フリーランサー、クリエイター、そして集中力を高めて日々の生産性を向上させたいと願うすべての人にとって理想的なパートナーです。',
+                      '「インプットの草」は、学生、フリーランサー、クリエイター、そして集中力を高めて日々の生産性を向上させたいと願うすべての人にとって理想的なパートナーです。',
                       '“CycleSprout” is the ideal partner for students, freelancers, creators, and anyone who wants to improve their focus and boost daily productivity.',
                     ),
                     style: GoogleFonts.anton(fontSize: 14, color: Colors.black),
@@ -399,7 +399,7 @@ class _CycleSproutScreenState extends State<CycleSproutScreen> {
                   Text(
                     _getText(
                       context,
-                      '1. はじめに\n  ポモドの草（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。\n\n2. 収集する情報\n  ・アラーム設定情報（時刻）\n  ・アプリの使用状況データ（クラッシュレポート）\n\n3. 情報の使用方法\n   ・アプリの改善とバグ修正\n  ・ユーザーサポートの提供\n\n4. データの保存\n  アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。\n\n5. 権限の使用\n  ・通知権限：アラーム通知の送信\n\n6. お問い合わせ\n  jieihal090310@gmail.com\n\n7. 変更履歴\n  2024年9月28日：初版作成',
+                      '1. はじめに\n  インプットの草（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。\n\n2. 収集する情報\n  ・アラーム設定情報（時刻）\n  ・アプリの使用状況データ（クラッシュレポート）\n\n3. 情報の使用方法\n   ・アプリの改善とバグ修正\n  ・ユーザーサポートの提供\n\n4. データの保存\n  アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。\n\n5. 権限の使用\n  ・通知権限：アラーム通知の送信\n\n6. お問い合わせ\n  jieihal090310@gmail.com\n\n7. 変更履歴\n  2024年9月28日：初版作成',
                       '1. Introduction\n  Cycle Sprout respects user privacy and strives to protect personal information.\n\n2. Information We Collect\n  ・Alarm settings (time)\n  ・App usage data (crash reports)\n\n3. How We Use Information\n   ・App improvement and bug fixes\n  ・User support\n\n4. Data Storage\n  Alarm settings are stored only on device, not in the cloud.\n\n5. Permissions Used\n  ・Notification permission: for alarm notifications\n\n6. Contact\n  jieihal090310@gmail.com\n\n7. Revision History\n  March 28, 2024: Initial version created',
                     ),
                     style: GoogleFonts.anton(
