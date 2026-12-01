@@ -15,10 +15,7 @@ class TopPage extends StatelessWidget {
   }
 
   /// 角丸・固定サイズのアプリアイコン（Apps 行用）
-  Widget _buildAppIcon({
-    required String asset,
-    required VoidCallback onTap,
-  }) {
+  Widget _buildAppIcon({required String asset, required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
@@ -36,7 +33,7 @@ class TopPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String updateDate = '2026/08/26';
+    final String updateDate = '2026/12/2';
     final screenSize = MediaQuery.of(context).size;
     final bgColor = Color.fromARGB(255, 236, 236, 236);
     final double imageScale = 22;
@@ -133,14 +130,20 @@ class TopPage extends StatelessWidget {
                                   _buildAppIcon(
                                     asset: 'assets/dayliNotif_logo.png',
                                     onTap: () {
-                                      Navigator.pushNamed(context, '/dailynotif');
+                                      Navigator.pushNamed(
+                                        context,
+                                        '/dailynotif',
+                                      );
                                     },
                                   ),
                                   SizedBox(width: 10),
                                   _buildAppIcon(
                                     asset: 'assets/cycleSprout_logo.png',
                                     onTap: () {
-                                      Navigator.pushNamed(context, '/cyclesprout');
+                                      Navigator.pushNamed(
+                                        context,
+                                        '/cyclesprout',
+                                      );
                                     },
                                   ),
                                   SizedBox(width: 10),
