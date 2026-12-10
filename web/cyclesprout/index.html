@@ -22,15 +22,15 @@
             padding: 0;
         }
         /* 下の欄でも、前面より背面を小さくしてトップと同じ重なりにする */
-        
         /* 前面と背面を1組にして、その組を中央に置く */
+        
         .hero-visual .device-stack,
         .story-visual .device-stack {
             width: fit-content;
             margin-inline: auto;
             padding-right: min(72px, 16vw);
         }
-
+        
         .story-visual .device-stack {
             min-height: 380px;
         }
@@ -44,17 +44,17 @@
             right: 0;
             left: auto;
         }
-
+        
         .story-visual .device-shot-back {
             width: min(176px, 50vw);
         }
-
         /* 狭い画面でも背面を消さず、トップとおすすめ欄は重ねたままにする */
+        
         .device-shot-back {
             display: block;
         }
-
         /* スマホでは項目の画像をカード幅に収め、見切れないようにする */
+        
         @media (max-width: 640px) {
             .feature-grid,
             .feature,
@@ -63,32 +63,28 @@
                 min-width: 0;
                 max-width: 100%;
             }
-
             .feature-shot img,
             .feature-shot--pair img {
                 min-width: 0;
                 max-width: 100%;
                 height: auto;
             }
-
             .feature-body {
                 white-space: normal !important;
             }
         }
-
+        
         @media (max-width: 640px) {
             .hero-visual .device-shot-main,
             .story-visual .device-shot-main {
                 width: min(210px, 64vw);
             }
-
             .hero-visual .device-shot-back,
             .story-visual .device-shot-back {
                 display: block;
                 width: min(160px, 48vw);
                 right: 0;
             }
-
             .hero-visual .device-stack,
             .story-visual .device-stack {
                 min-height: 300px;
@@ -209,7 +205,8 @@
                     </article>
                     <article class="feature reveal">
                         <p class="feature-num">06</p>
-                        <h3>中断からの復帰</h3>
+                        <h3>中断からの復帰やバックグラウンド機能について
+                        </h3>
                         <div class="feature-shot">
                             <img src="./shots/333.png" alt="" width="480" height="960">
                         </div>
@@ -309,7 +306,7 @@
         <section id="get">
             <div class="wrap">
                 <div class="cta-band reveal">
-                    <h2 class="keep-text">今すぐダウンロードして、あなたの「集中」を「草」として育て、<br>日々の目標達成と<br>自己成長を実感してください!!<br>デジタルデトックスにもおすすめです!!
+                    <h2 class="keep-text">今すぐダウンロードして、<br>あなたの「集中」を「草」として育て、<br>日々の目標達成と<br>自己成長を実感してください!!<br>デジタルデトックスにもおすすめです!!
                     </h2>
                     <div class="btn-row" style="justify-content:center">
                         <a class="btn btn-primary" href="https://apps.apple.com/jp/app/%E3%83%9D%E3%83%A2%E3%83%89%E3%81%AE%E8%8D%89/id6751758608">App Store で入手</a>
