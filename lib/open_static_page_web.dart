@@ -1,8 +1,8 @@
 import 'dart:html' as html;
 
-// 今開いているホストの静的HTMLへ、ページごと移動する
+// base が /portfolio/ のときは、その配下の静的HTMLを開く
 void openStaticPage(String path) {
-  final origin = html.window.location.origin;
-  final normalized = path.startsWith('/') ? path : '/$path';
-  html.window.location.assign('$origin$normalized');
+  final base = html.document.baseUri ?? html.window.location.href;
+  final uri = Uri.parse(base).resolve(path);
+  html.window.location.assign(uri.toString());
 }
