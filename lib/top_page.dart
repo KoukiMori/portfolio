@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:portfolio/open_static_page_stub.dart'
+    if (dart.library.html) 'package:portfolio/open_static_page_web.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TopPage extends StatelessWidget {
@@ -12,6 +14,11 @@ class TopPage extends StatelessWidget {
   Future<void> _openUrl(String url) async {
     final uri = Uri.parse(url);
     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  // 今のサイト内のHTMLへページごと移動する
+  void _openStaticPage(String path) {
+    openStaticPage(path);
   }
 
   /// 角丸・固定サイズのアプリアイコン（Apps 行用）
@@ -129,22 +136,13 @@ class TopPage extends StatelessWidget {
                                   SizedBox(width: 16),
                                   _buildAppIcon(
                                     asset: 'assets/dayliNotif_logo.png',
-                                    onTap: () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        '/dailynotif',
-                                      );
-                                    },
+                                    onTap: () => _openStaticPage('careshiftnotif/index.html'),
                                   ),
                                   SizedBox(width: 10),
                                   _buildAppIcon(
                                     asset: 'assets/cycleSprout_logo.png',
-                                    onTap: () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        '/cyclesprout',
-                                      );
-                                    },
+                                    // 公開URLではなく、今開いているサイトの静的ページへ移動する
+                                    onTap: () => _openStaticPage('cyclesprout/index.html'),
                                   ),
                                   SizedBox(width: 10),
                                   // そとたべだけ公開ページを開く

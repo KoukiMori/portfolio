@@ -426,7 +426,7 @@ class _DailyNotifScreenState extends State<DailyNotifScreen> {
                   Text(
                     _getText(
                       context,
-                      '1. はじめに\n  Daily Notif（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。\n\n2. 収集する情報\n  ・アラーム設定情報（時刻、タイトル）\n  ・アプリの使用状況データ（クラッシュレポート）\n\n3. 情報の使用方法\n  ・アラーム機能の提供\n  ・アプリの改善とバグ修正\n  ・ユーザーサポートの提供\n\n4. データの保存\n  アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。\n\n5. 権限の使用\n  ・通知権限：アラーム通知の送信\n\n6. お問い合わせ\n  jieihal090310@gmail.com\n\n7. 変更履歴\n  2024年3月24日：初版作成',
+                      '1. はじめに\n  介護看護シフト通知 CareShiftNotif（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。\n\n2. 収集する情報\n  ・アラーム設定情報（時刻、タイトル）\n  ・アプリの使用状況データ（クラッシュレポート）\n\n3. 情報の使用方法\n  ・アラーム機能の提供\n  ・アプリの改善とバグ修正\n  ・ユーザーサポートの提供\n\n4. データの保存\n  アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。\n\n5. 権限の使用\n  ・通知権限：アラーム通知の送信\n\n6. お問い合わせ\n  jieihal090310@gmail.com\n\n7. 変更履歴\n  2024年3月24日：初版作成',
                       '1. Introduction\n  Daily Notif respects user privacy and strives to protect personal information.\n\n2. Information We Collect\n  ・Alarm settings (time, title)\n  ・App usage data (crash reports)\n\n3. How We Use Information\n  ・Provide alarm functionality\n  ・App improvement and bug fixes\n  ・User support\n\n4. Data Storage\n  Alarm settings are stored only on device, not in the cloud.\n\n5. Permissions Used\n  ・Notification permission: for alarm notifications\n\n6. Contact\n  jieihal090310@gmail.com\n\n7. Revision History\n  March 24, 2024: Initial version created',
                     ),
                     style: GoogleFonts.anton(
@@ -437,7 +437,7 @@ class _DailyNotifScreenState extends State<DailyNotifScreen> {
                   Text(
                     _getText(
                       context,
-                      '大切な予定を見逃さないように、Daily Notifで毎日を管理しましょう。',
+                      '大切な予定を見逃さないように、介護看護シフト通知 CareShiftNotifで毎日を管理しましょう。',
                       'Manage your daily schedule with Daily Notif so you don\'t miss important appointments.',
                     ),
                     style: GoogleFonts.anton(

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>インプットの草</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../sototabe/styles.css?v=19">
+    <style>
+        .keep-text {
+            white-space: pre-wrap;
+        }
+        /* おすすめ欄の白い角丸背景は出さない */
+        
+        .story-visual {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+        }
+        /* 下の欄でも、前面より背面を小さくしてトップと同じ重なりにする */
+        
+        /* 前面と背面を1組にして、その組を中央に置く */
+        .hero-visual .device-stack,
+        .story-visual .device-stack {
+            width: fit-content;
+            margin-inline: auto;
+            padding-right: min(72px, 16vw);
+        }
+
+        .story-visual .device-stack {
+            min-height: 380px;
+        }
+        
+        .story-visual .device-shot-main {
+            width: min(220px, 62vw);
+        }
+        
+        .hero-visual .device-shot-back,
+        .story-visual .device-shot-back {
+            right: 0;
+            left: auto;
+        }
+
+        .story-visual .device-shot-back {
+            width: min(176px, 50vw);
+        }
+
+        /* 狭い画面でも背面を消さず、トップとおすすめ欄は重ねたままにする */
+        .device-shot-back {
+            display: block;
+        }
+
+        /* スマホでは項目の画像をカード幅に収め、見切れないようにする */
+        @media (max-width: 640px) {
+            .feature-grid,
+            .feature,
+            .feature-shot,
+            .feature-shot--pair {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .feature-shot img,
+            .feature-shot--pair img {
+                min-width: 0;
+                max-width: 100%;
+                height: auto;
+            }
+
+            .feature-body {
+                white-space: normal !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-visual .device-shot-main,
+            .story-visual .device-shot-main {
+                width: min(210px, 64vw);
+            }
+
+            .hero-visual .device-shot-back,
+            .story-visual .device-shot-back {
+                display: block;
+                width: min(160px, 48vw);
+                right: 0;
+            }
+
+            .hero-visual .device-stack,
+            .story-visual .device-stack {
+                min-height: 300px;
+                margin-inline: auto;
+            }
+        }
+        /* 細かな詳細は、箇条書きごとに改行して左揃え */
+        
+        .detail-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            text-align: left;
+        }
+        
+        .detail-list li {
+            margin: 0 0 0.35rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrap nav" id="nav">
+            <!-- ロゴを押してもポートフォリオのトップへは戻さない -->
+            <span class="brand">
+                <img class="brand-mark" src="./cycleSprout_logo.png" alt="" width="32" height="32"> インプットの草
+            </span>
+            <nav class="nav-links" aria-label="ページ内リンク">
+                <a href="#features">主な特徴</a>
+                <a href="#flow">こんな方に</a>
+                <a href="#detail">細かな詳細</a>
+                <a href="#privacy">プライバシー</a>
+            </nav>
+            <a class="nav-cta" href="#get">アプリを入手</a>
+            <button class="nav-toggle" type="button" aria-label="メニュー" id="navToggle">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="reveal">
+                    <p class="eyebrow">CYCLE SPROUT</p>
+                    <h1>インプットの草</h1>
+                    <p class="hero-emphasis keep-text">ポモドーロテクニックと 進捗カレンダーが くっついた アラームアプリ
+                    </p>
+                    <p class="hero-lead">ポモドーロテクニックで、あなたの集中力と生産性を最大限に引き出す「インプットの草」</p>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="#get">アプリを入手</a>
+                        <a class="btn btn-ghost" href="#features">主な特徴を見る</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li>ダークモードにも切り替えられます</li>
+                    </ul>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="hero-glow" aria-hidden="true"></div>
+                    <div class="device-stack">
+                        <img class="device-shot device-shot-main" src="./shots/cs1.png" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/111.png" alt="" width="420" height="840">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="wrap">
+                <p class="section-label reveal">WHAT YOU CAN DO</p>
+                <h2 class="section-title reveal">【主な特徴】</h2>
+                <p class="section-lead reveal keep-text">ポモドーロテクニックとは、25分間の作業（ポモドーロ）と短い休憩を繰り返す時間管理術です。 このシンプルなサイクルが、集中力を維持し、効率を向上させることで世界中で活用されています。
+                </p>
+                <div class="feature-grid">
+                    <article class="feature reveal">
+                        <p class="feature-num">01</p>
+                        <h3>直感的なUI</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/cs1.png" alt="" width="480" height="960">
+                            <img src="./shots/cs2.png" alt="" width="480" height="960">
+                        </div>
+                        <p class="feature-body">シンプルで使いやすいデザインにより、余計な操作なくすぐにポモドーロセッションを開始できます。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">02</p>
+                        <h3>進捗ヒートマップ</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/cs1.png" alt="" width="480" height="960">
+                            <img src="./shots/111.png" alt="" width="480" height="960">
+                        </div>
+                        <p class="feature-body">日々の作業時間や目標達成度を、視覚的なヒートマップ（草の成長）で確認。モチベーションを維持し、継続的な習慣化をサポートします。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">03</p>
+                        <h3>目標設定と達成度評価</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/cs5.png" alt="" width="480" height="960">
+                            <img src="./shots/222.png" alt="" width="480" height="960">
+                        </div>
+                        <p class="feature-body">日ごとの作業目標を設定し、実績に対する達成度を評価。自己成長を実感できます。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">04</p>
+                        <h3>通知音の設定</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/cs3.png" alt="" width="480" height="960">
+                        </div>
+                        <p class="feature-body">作業フェーズ、休憩フェーズ、セッション完了時に鳴る通知音を豊富なサウンドから選択できます。</p>
+
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">05</p>
+                        <h3>ポモドーロタイマーの設定</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/cs6.png" alt="" width="480" height="960">
+                            <img src="./shots/cs7.png" alt="" width="480" height="960">
+                        </div>
+                        <p class="feature-body">基本的なポモドーロタイマーのプリセットを多数用意しました。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">06</p>
+                        <h3>中断からの復帰</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/333.png" alt="" width="480" height="960">
+                        </div>
+
+                        <p class="feature-body">アプリを閉じたり、他のアプリを開いたりしても、タイマーの状態を保持。<br>再開時に中断した時点からタイマーが再スタートします。</p>
+                        <!-- 文頭のアイコンは、閉じてもタイマーが動くモードを示す -->
+                        <p class="feature-body" style="white-space: nowrap;"><img src="./devices_other_icon.png" alt="" width="32" height="32" style="display: inline-block; width: 32px; height: 32px; vertical-align: -0.45em; margin-right: 0.35rem;">アプリを閉じてもタイマーが動作している状態にできるモードも追加したしました。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">07</p>
+                        <h3>ダークモード</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/111.png" alt="ダークモードのタイマーとヒートマップ" width="480" height="960">
+                            <img src="./shots/222.png" alt="ダークモードのプリセット一覧" width="480" height="960">
+                        </div>
+                        <p class="feature-body">画面はダークモードにも切り替えられます。タイマー、ヒートマップ、プリセットの一覧も暗い画面のまま使えます。</p>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">08</p>
+                        <h3>多言語対応</h3>
+                        <p class="feature-body">日本語と英語に対応しており、より多くのユーザーにご利用いただけます。</p>
+                    </article>
+                </div>
+                <aside class="privacy-note reveal">
+                    <p class="section-label" style="margin-bottom:0.5rem">ABOUT</p>
+                    <h3>作業と休憩の時間を自由に設定しヒートマップで日々の進捗を視覚的に把握</h3>
+                    <p class="keep-text">「インプットの草」は、このポモドーロテクニックの理念に基づき、カスタマイズ可能なタイマーを通じて、作業と休憩の時間を効果的に管理し、日々のタスクを効率的にこなすための最適なツールです。 シンプルで直感的なインターフェースで、どなたでも簡単に生産性向上を実感できます。 私たちは、現代社会において集中力を維持することの難しさを理解しています。 そのため、「インプットの草」は、余計な機能を排除し、あなたの「集中」を最優先に設計されました。 短い時間集中し、短い時間休憩するというサイクルを繰り返すことで、疲労を最小限に抑えながら、タスクへの深い集中力を維持できるようになります。
+                        独自のヒートマップ機能は、あなたの毎日の努力を「草」として視覚的に表現します。 どれだけ作業時間を積み重ねたか、目標達成度はどのくらいか一目で確認でき、それがモチベーションとなり継続的な学習や作業の習慣化を強力にサポートします。 日々の成長を視覚的に捉えることで、達成感を得ながら、自然と良い習慣を身につけることができるでしょう。
+                    </p>
+                    <p>モチベーションを維持しながら目標達成と効率的な良い習慣の定着を力強くサポートします</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="flow">
+            <div class="wrap story">
+                <div class="story-copy reveal">
+                    <p class="section-label">WHO IT IS FOR</p>
+                    <h2 class="section-title">[こんな方におすすめ]</h2>
+                    <p class="section-lead">「インプットの草」は、学生、フリーランサー、クリエイター、そして集中力を高めて日々の生産性を向上させたいと願うすべての人にとって理想的なパートナーです。</p>
+                    <p class="hero-emphasis keep-text">今すぐダウンロードして、あなたの「集中」を「草」として育て、 日々の目標達成と自己成長を実感してください!! デジタルデトックスにもおすすめです!!
+                    </p>
+                </div>
+                <div class="story-visual reveal">
+                    <div class="device-stack">
+                        <img class="device-shot device-shot-main" src="./shots/cs1.png" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/111.png" alt="" width="420" height="840">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="detail">
+            <div class="wrap">
+                <p class="section-label reveal">DETAILS</p>
+                <h2 class="section-title reveal">[細かな詳細]</h2>
+                <ul class="detail-list">
+                    <li>・ポモドーロセッション中は、集中維持のため他アプリの使用は避けてください</li>
+                    <li>・別アプリを開いた/強制終了時はタイマー停止。復帰時は停止時点から再スタート</li>
+                    <li>・評価は total% ベースの5段階表示（0=空）</li>
+                    <li>・起点日より前はグレー、未来日は空表示</li>
+                    <li>・日付またぎ: 0時を越えた実績は翌日に計上。前日の評価はその時点の total%</li>
+                    <li>・セッションをまたいで自動分割はしません</li>
+                    <li>・例）23:50→00:10 の20分作業は、完了が 00:10 なら翌日に20分を計上</li>
+                    <li>・途中保存（停止/終了など）の場合は、その時刻の日付に部分加算</li>
+                    <li>・未完了日のセルはオレンジ表示</li>
+                    <li>・Total Time は 残り/設定（例: 118/120min）で表示</li>
+                    <li>・プリセット適用でタイマーはリセット。実績は保持し、進行中の時間も保存。カレンダー評価にも反映</li>
+                    <li>・縦向き固定</li>
+                    <li>・フェーズ切替時は通知（通知音/表示は端末設定に準拠）</li>
+                    <li>・達成率(%) = 実績秒 ÷ 目標秒 × 100（目標秒 =（作業分＋休憩分）×60×サイクル数）</li>
+                    <li>・ヒートマップは total% を 0〜5段階にマッピング</li>
+                    <li>・5段階の目安: 0%=0, (0,20)%=1, [20,40)%=2, [40,60)%=3, [60,80)%=4, [80,100]%=5</li>
+                    <li>・例: 4サイクル目標で実績が50%なら、その日の評価は3</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="privacy">
+            <div class="wrap">
+                <p class="section-label reveal">PRIVACY</p>
+                <h2 class="section-title reveal">[プライバシーポリシー]</h2>
+                <h3>-プライバシーへの配慮-</h3>
+                <p class="keep-text">• データは端末内にのみ保存 • クラウドへのデータ送信なし • 必要最小限の権限のみを使用</p>
+                <ul class="detail-list">
+                    <li>1. はじめに<br>インプットの草（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。</li>
+                    <li>2. 収集する情報<br>・アラーム設定情報（時刻）<br>・アプリの使用状況データ（クラッシュレポート）</li>
+                    <li>3. 情報の使用方法<br>・アプリの改善とバグ修正<br>・ユーザーサポートの提供</li>
+                    <li>4. データの保存<br>アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。</li>
+                    <li>5. 権限の使用<br>・通知権限：アラーム通知の送信</li>
+                    <li>6. お問い合わせ<br>jieihal090310@gmail.com</li>
+                    <li>7. 変更履歴<br>2024年9月28日：初版作成</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="get">
+            <div class="wrap">
+                <div class="cta-band reveal">
+                    <h2 class="keep-text">今すぐダウンロードして、あなたの「集中」を「草」として育て、<br>日々の目標達成と<br>自己成長を実感してください!!<br>デジタルデトックスにもおすすめです!!
+                    </h2>
+                    <div class="btn-row" style="justify-content:center">
+                        <a class="btn btn-primary" href="https://apps.apple.com/jp/app/%E3%83%9D%E3%83%A2%E3%83%89%E3%81%AE%E8%8D%89/id6751758608">App Store で入手</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-links">
+            <!-- 公開サイトではなく、今見ているトップへ戻す -->
+            <a href="../">ポートフォリオへ</a>
+        </div>
+    </footer>
+    <script>
+        document.documentElement.classList.add('js-ready');
+        const nav = document.getElementById('nav');
+        const navToggle = document.getElementById('navToggle');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add('is-visible');
+            });
+        }, {
+            threshold: 0.12
+        });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+</body>
+
+</html>

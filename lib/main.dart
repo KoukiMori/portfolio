@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:portfolio/cyclesprout_screen.dart';
 import 'package:portfolio/dailynotif_screen.dart';
 import 'package:portfolio/top_page.dart';
 import 'package:portfolio/url_strategy_stub.dart'
@@ -39,7 +38,6 @@ class MyApp extends StatelessWidget {
       routes: {
         '/': (context) => const TopPage(),
         '/dailynotif': (context) => const DailyNotifScreen(),
-        '/cyclesprout': (context) => const CycleSproutScreen(),
       },
     );
   }

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>介護看護シフト通知</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../sototabe/styles.css?v=19">
+    <style>
+        .keep-text {
+            white-space: pre-wrap;
+        }
+        /* おすすめ欄の白い角丸背景は出さない */
+        
+        .story-visual {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+        }
+        /* 前面と背面を1組にして、その組を中央に置く */
+        
+        .hero-visual .device-stack,
+        .story-visual .device-stack {
+            width: fit-content;
+            margin-inline: auto;
+            padding-right: min(72px, 16vw);
+        }
+        
+        .story-visual .device-stack {
+            min-height: 380px;
+        }
+        
+        .story-visual .device-shot-main {
+            width: min(220px, 62vw);
+        }
+        
+        .hero-visual .device-shot-back,
+        .story-visual .device-shot-back {
+            right: 0;
+            left: auto;
+        }
+        
+        .story-visual .device-shot-back {
+            width: min(176px, 50vw);
+        }
+        /* 狭い画面でも背面を消さず、トップとおすすめ欄は重ねたままにする */
+        
+        .device-shot-back {
+            display: block;
+        }
+        /* スマホでは項目の画像をカード幅に収め、2枚は横1列にする */
+        
+        @media (max-width: 640px) {
+            .feature-grid,
+            .feature,
+            .feature-shot,
+            .feature-shot--pair {
+                min-width: 0;
+                max-width: 100%;
+            }
+            .feature-shot img,
+            .feature-shot--pair img {
+                min-width: 0;
+                max-width: 100%;
+                height: auto;
+            }
+            .feature-body {
+                white-space: normal !important;
+            }
+            .hero-visual .device-shot-main,
+            .story-visual .device-shot-main {
+                width: min(210px, 64vw);
+            }
+            .hero-visual .device-shot-back,
+            .story-visual .device-shot-back {
+                display: block;
+                width: min(160px, 48vw);
+                right: 0;
+            }
+            .hero-visual .device-stack,
+            .story-visual .device-stack {
+                min-height: 300px;
+                margin-inline: auto;
+            }
+        }
+        /* 箇条書きは1項目ずつ改行して左揃え */
+        
+        .detail-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            text-align: left;
+        }
+        
+        .detail-list li {
+            margin: 0 0 0.35rem;
+        }
+        /* 先頭の無料版の一文だけ、見出しに近い大きさにする */
+        
+        .free-hero {
+            font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+            line-height: 1.35;
+        }
+        /* 赤い案内帯の中でも、無料版の一文を白字で強調する */
+        
+        .cta-band .free-note {
+            font-weight: 700;
+            font-size: 1.8rem;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrap nav" id="nav">
+            <!-- ロゴを押してもポートフォリオのトップへは戻さない -->
+            <span class="brand">
+                <img class="brand-mark" src="./dayliNotif_logo.png" alt="" width="32" height="32"> 介護看護シフト通知
+            </span>
+            <nav class="nav-links" aria-label="ページ内リンク">
+                <a href="#features">主な特徴</a>
+                <a href="#flow">こんな方に</a>
+                <a href="#detail">細かな詳細</a>
+                <a href="#privacy">プライバシー</a>
+            </nav>
+            <a class="nav-cta" href="#get">アプリを入手</a>
+            <button class="nav-toggle" type="button" aria-label="メニュー" id="navToggle">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Care Shift Notif</p>
+                    <h1>介護看護シフト通知</h1>
+                    <p class="hero-emphasis">シンプルで使いやすいアラームアプリ</p>
+                    <p class="hero-lead keep-text">起きてやることをリストし<br>通知をグループ化したシンプルな通知アプリ。<br>進行が遅れているか進んでいるかにも使える
+                    </p>
+                    <p class="hero-emphasis free-hero">無料版はグループ2つまで。<br>3つ目からはプレミアムです。<br>まずは無料版でお試しを</p>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="#get">アプリを入手</a>
+                        <a class="btn btn-ghost" href="#features">主な特徴を見る</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li>看護師、介護士、シフト勤務者、不規則な生活リズムを持つ方</li>
+                    </ul>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="hero-glow" aria-hidden="true"></div>
+                    <div class="device-stack">
+                        <img class="device-shot device-shot-main" src="./shots/dn1.PNG" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/dn2.PNG" alt="" width="420" height="840">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="wrap">
+                <p class="section-label reveal">WHAT YOU CAN DO</p>
+                <h2 class="section-title reveal">【主な特徴】</h2>
+                <p class="section-lead reveal">朝の準備や出勤時間に追われている方のための通知アプリです。</p>
+                <div class="feature-grid">
+                    <article class="feature reveal">
+                        <p class="feature-num">01</p>
+                        <h3>ルーティーンをグループ化して一括管理</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/dn1.PNG" alt="" width="480" height="960">
+                            <img src="./shots/dn2.PNG" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・平日用、休日用、仕事用など、目的別にグループを作成可能</li>
+                            <li>・各グループ内で複数のアラームを設定可能</li>
+                            <li>・グループごとに一括でON/OFF切り替えが可能</li>
+                        </ul>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">02</p>
+                        <h3>シンプルで直感的な操作感</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/dn3.PNG" alt="" width="480" height="960">
+                            <img src="./shots/dn4.PNG" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・スワイプで編集・削除が可能</li>
+                            <li>・グループの追加は「+」ボタンで簡単に</li>
+                            <li>・アラームの追加も直感的な操作で設定可能</li>
+                        </ul>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">03</p>
+                        <h3>わかりやすいUI</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/dn5.PNG" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・ダークモードで目に優しいデザイン</li>
+                            <li>・グループごとに視覚的に分かりやすい表示</li>
+                            <li>・アラームの状態が一目で分かる表示</li>
+                        </ul>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">04</p>
+                        <h3>カレンダーで予定を把握</h3>
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/notif01.png" alt="" width="480" height="960">
+                            <img src="./shots/notif02.png" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・サブタイトルを追加して、特定のイベントを表示するようにしました。</li>
+                            <li>・カレンダー下には明日の予定とサブタイトルを表示してイベントがわかる！！</li>
+                            <li>・サブタイトルがある場合にはカレンダーの日にちが黄色く表示します。</li>
+                        </ul>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">05</p>
+                        <h3>Apple Watch対応</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/dn6.jpg" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・iPhoneと連携してApple Watchにも通知を送信</li>
+                            <li>・腕時計でアラームを確認可能</li>
+                            <li>・通知の管理がより便利に</li>
+                        </ul>
+                    </article>
+                </div>
+                <aside class="privacy-note reveal">
+                    <p class="section-label" style="margin-bottom:0.5rem">ABOUT</p>
+                    <h3>大切な予定をカンタン管理しましょう！！</h3>
+                    <ul class="detail-list">
+                        <li>・複数の生活パターンに対応し、平日と休日で異なるスケジュールを持つ方に最適です。</li>
+                        <li>・起きやるリスト通知は、朝の起床時やシフト勤務の予定に合わせて通知をグループ化できるアプリです。</li>
+                        <li>・介護職・看護師・夜勤勤務者など、不規則なスケジュールを持つ方に最適！</li>
+                        <li>・事前に設定した通知グループをカレンダーに反映することが出来ます！！</li>
+                        <li>・シフト確認にも役立ちます。</li>
+                        <li>・予め設定した時刻に通知を送り、進捗情報として確認利用することもあり！！</li>
+                        <li>・起きてスマホやテレビを未過ぎて、ついついやる事を忘れて遅刻しない？？</li>
+                        <li>・事前に時間を設定すれば、iPhoneやApple Watch、Mac等から通知してくれる。</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section id="flow">
+            <div class="wrap story">
+                <div class="story-copy reveal">
+                    <p class="section-label">WHO IT IS FOR</p>
+                    <h2 class="section-title">[こんな方におすすめ]</h2>
+                    <ul class="detail-list">
+                        <li>・朝の準備時間に追われている方</li>
+                        <li>・出勤時間に間に合わないことがある方</li>
+                        <li>・平日と休日で異なるスケジュールを持つ方</li>
+                        <li>・仕事とプライベートで別々のルーティーンを持つ方</li>
+                        <li>・複数の生活パターンを管理したい方</li>
+                        <li>・Apple Watchユーザー</li>
+                    </ul>
+                </div>
+                <div class="story-visual reveal">
+                    <div class="device-stack">
+                        <img class="device-shot device-shot-main" src="./shots/dn1.PNG" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/dn2.PNG" alt="" width="420" height="840">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="detail">
+            <div class="wrap">
+                <p class="section-label reveal">DETAILS</p>
+                <h2 class="section-title reveal">[細かな詳細]</h2>
+                <ul class="detail-list">
+                    <li>アラームが鳴らない場合はどうすればいいですか？<br>デバイスの設定で通知が有効になっているかご確認ください。</li>
+                    <li>Apple Watchでの通知はどのように機能しますか？<br>通知はペアリングされたApple Watchに自動的に送信されます。</li>
+                    <li>グループはどのように管理しますか？<br>左にスワイプして編集、右にスワイプしてグループを削除します。また、グループをまとめてオン/オフを切り替えることもできます。</li>
+                    <li>対応端末は？<br>iPhone は App Store で公開中です。Android は公開準備中です。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="privacy">
+            <div class="wrap">
+                <p class="section-label reveal">PRIVACY</p>
+                <h2 class="section-title reveal">[プライバシーポリシー]</h2>
+                <h3>-プライバシーへの配慮-</h3>
+                <ul class="detail-list">
+                    <li>・データは端末内にのみ保存</li>
+                    <li>・クラウドへのデータ送信なし</li>
+                    <li>・必要最小限の権限のみを使用</li>
+                </ul>
+                <ul class="detail-list">
+                    <li>1. はじめに<br>介護看護シフト通知 CareShiftNotif（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。</li>
+                    <li>2. 収集する情報<br>・アラーム設定情報（時刻、タイトル）<br>・アプリの使用状況データ（クラッシュレポート）</li>
+                    <li>3. 情報の使用方法<br>・アラーム機能の提供<br>・アプリの改善とバグ修正<br>・ユーザーサポートの提供</li>
+                    <li>4. データの保存<br>アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。</li>
+                    <li>5. 権限の使用<br>・通知権限：アラーム通知の送信</li>
+                    <li>6. お問い合わせ<br>jieihal090310@gmail.com</li>
+                    <li>7. 変更履歴<br>2024年3月24日：初版作成</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="get">
+            <div class="wrap">
+                <div class="cta-band reveal">
+                    <h2>大切な予定を見逃さないように、
+                        <br>介護看護シフト通知 CareShiftNotifで<br>毎日を管理しましょう。</h2>
+                    <p>大切な予定をカンタン管理しましょう！！</p>
+                    <p>iPhone は App Store で公開中です。<br>Android は公開準備中です。</p>
+                    <p class="free-note">無料版はグループ2つまで。<br>3つ目からはプレミアムです。</p>
+                    <div class="btn-row" style="justify-content:center">
+                        <a class="btn btn-primary" href="https://apps.apple.com/jp/app/%E8%B5%B7%E3%81%8D%E3%82%84%E3%82%8B%E3%82%B7%E3%83%95%E3%83%88%E9%80%9A%E7%9F%A5-daily-notif/id6743959744">App Store で入手</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-links">
+            <!-- 公開サイトではなく、今見ているトップへ戻す -->
+            <a href="../">ポートフォリオへ</a>
+        </div>
+    </footer>
+    <script>
+        document.documentElement.classList.add('js-ready');
+        const nav = document.getElementById('nav');
+        const navToggle = document.getElementById('navToggle');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add('is-visible');
+            });
+        }, {
+            threshold: 0.12
+        });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+</body>
+
+</html>
