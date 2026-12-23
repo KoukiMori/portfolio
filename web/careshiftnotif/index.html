@@ -42,6 +42,105 @@
             color: #e67a00;
             font-weight: 700;
         }
+        /* WHAT YOU CAN DO、見出し、01〜06は背景なしで並べる */
+        
+        .feature-index {
+            margin: 0 0 2.5rem;
+            width: 100%;
+        }
+        
+        .feature-index .section-label {
+            margin: 0 0 0.75rem;
+        }
+        
+        .feature-index .section-title {
+            margin: 0 0 0.75rem;
+        }
+        
+        .feature-index ol {
+            list-style: none;
+            /* 01〜06の項目リストは、番号を揃えたまま中央に置く */
+            margin: 0 auto;
+            padding: 0 0 0.4rem;
+            display: grid;
+            gap: 0;
+            width: fit-content;
+            max-width: 100%;
+        }
+        
+        .feature-index a {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            padding: 0.7rem 0;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+        
+        .feature-index a:hover {
+            color: var(--accent-deep);
+        }
+        
+        .feature-index .feature-num {
+            margin: 0;
+            flex: none;
+        }
+        /* 固定ヘッダーに見出しが隠れないようにする */
+        
+        #features .feature {
+            scroll-margin-top: 5rem;
+        }
+        /* 各項目の 01〜06 は大きく表示する。本文用の p 指定より優先する */
+        
+        .feature .feature-num {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+        /* セクション見出しと項目タイトルは中央に置く */
+        
+        .section-label,
+        .section-title,
+        .hero .privacy-note h3,
+        #privacy h3,
+        .feature .feature-num,
+        .feature h3 {
+            text-align: center;
+        }
+        /* プライバシーの箇条書きは文字を左寄せのまま、リスト全体を中央に置く */
+        
+        #privacy .detail-list {
+            width: fit-content;
+            max-width: 100%;
+            margin-inline: auto;
+            text-align: left;
+        }
+        /* PCでは番号付きのプライバシー本文の幅を狭くして中央に置く */
+        
+        @media (min-width: 901px) {
+            #privacy .detail-list:last-of-type {
+                max-width: 40rem;
+            }
+        }
+        /* スマホの箇条書きは文字を左寄せのまま、リスト全体を中央に置く */
+        
+        @media (max-width: 900px) {
+            #flow .detail-list {
+                width: fit-content;
+                max-width: 100%;
+                margin-inline: auto;
+                text-align: left;
+            }
+        }
+        /* PCでは箇条書きと画像を近づけて、あいだの余白を狭くする */
+        
+        @media (min-width: 901px) {
+            #flow .story {
+                grid-template-columns: max-content max-content;
+                justify-content: center;
+                gap: 4rem;
+            }
+        }
         /* ABOUT はヒーロー下で、他の欄と同じ横幅いっぱいに広げる */
         
         .hero .privacy-note {
@@ -49,16 +148,16 @@
             width: 100%;
             margin-top: 0.5rem;
         }
-        /* スマホでは対象者の文のすぐ下に ABOUT を置く */
+        /* スマホでは画像を ABOUT の上に置く */
         
         @media (max-width: 1200px) {
             .hero-grid .hero-copy {
                 order: 1;
             }
-            .hero .privacy-note {
+            .hero-visual {
                 order: 2;
             }
-            .hero-visual {
+            .hero .privacy-note {
                 order: 3;
             }
         }
@@ -106,6 +205,10 @@
         /* スマホでは項目の画像をカード幅に収め、2枚は横1列にする */
         
         @media (max-width: 640px) {
+            /* 携帯版の左右余白を少し広くする */
+            .wrap {
+                width: min(var(--max), calc(100% - 2.5rem));
+            }
             .feature-grid,
             .feature,
             .feature-shot,
@@ -288,14 +391,25 @@
 
         <section id="features">
             <div class="wrap">
-                <p class="section-label reveal">WHAT YOU CAN DO</p>
-                <h2 class="section-title reveal">【主な特徴】</h2>
-                <p class="section-lead reveal">朝の準備や出勤時間に追われている方のための通知アプリです。</p>
+                <!-- WHAT YOU CAN DO、見出し、01〜06を並べ、押すとその項目へ移動する -->
+                <nav class="feature-index reveal" aria-label="主な特徴の項目">
+                    <p class="section-label">WHAT YOU CAN DO</p>
+                    <h2 class="section-title">[主な特徴]</h2>
+                    <ol>
+                        <li><a href="#feature-01"><span class="feature-num">01</span>勤務ごとにルーティーンをまとめて設定</a></li>
+                        <li><a href="#feature-02"><span class="feature-num">02</span>簡単に通知設定</a></li>
+                        <li><a href="#feature-03"><span class="feature-num">03</span>純正カレンダーやGoogleカレンダーが簡単登録</a></li>
+                        <li><a href="#feature-04"><span class="feature-num">04</span>いつもの予定をひとつのカレンダーに</a></li>
+                        <li><a href="#feature-05"><span class="feature-num">05</span>Mac / iPhone / Apple Watch対応</a></li>
+                        <li><a href="#feature-06"><span class="feature-num">06</span>無料版と有料版</a></li>
+                    </ol>
+                </nav>
                 <div class="feature-grid">
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-01">
                         <p class="feature-num">01</p>
                         <h3>勤務ごとにルーティーンをまとめて設定</h3>
-                        <div class="feature-shot">
+                        <!-- 2枚の画像は 02 と同じ横1列で表示する -->
+                        <div class="feature-shot feature-shot--pair">
                             <img src="./shots/CSN3.png" alt="" width="480" height="960">
                             <img src="./shots/CSN6.png" alt="" width="480" height="960">
                         </div>
@@ -306,7 +420,7 @@
                             <li>・グループごとに一括でON/OFF切り替えが可能</li>
                         </ul>
                     </article>
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-02">
                         <p class="feature-num">02</p>
                         <h3>簡単に通知設定</h3>
                         <div class="feature-shot feature-shot--pair">
@@ -320,7 +434,7 @@
                             <li>・一度設定すれば、あとからオンオフできる</li>
                         </ul>
                     </article>
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-03">
                         <p class="feature-num">03</p>
                         <h3>純正カレンダーやGoogleカレンダーが簡単登録</h3>
                         <div class="feature-shot">
@@ -335,10 +449,11 @@
                             <li>・SubTitleは無料でも手入力ができます</li>
                         </ul>
                     </article>
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-04">
                         <p class="feature-num">04</p>
                         <h3>いつもの予定をひとつのカレンダーに</h3>
-                        <div class="feature-shot">
+                        <!-- 2枚の画像は 02 と同じ横1列で表示する -->
+                        <div class="feature-shot feature-shot--pair">
                             <!-- CSN9 は CSN8 と同じ端末サイズに揃える -->
                             <img src="./shots/CSN9.png" alt="" width="434" height="900">
                             <img src="./shots/CSN8.png" alt="" width="434" height="900">
@@ -346,11 +461,11 @@
                         <ul class="detail-list">
                             <li>・サブタイトルを追加して、特定のイベントを表示</li>
                             <li>・カレンダー下に今日と明日の予定を表示</li>
-                            <li>・予定がある日はカレンダーの日にちが黄色く表示<br>　※連携同期した予定は本アプリでは変更できません。<br>　※本アプリでグループ通知を設定した場合のみカレンダーの日付けが黄色に表示されません<br>　※カレンダーに予定(SubTitleやCalenderTitle）を入力してもグループ通知を設定しないと表示されません。</li>
+                            <li>・予定がある日はカレンダーの日にちが黄色く表示<br>　※連携同期した予定は本アプリでは変更できません。<br>　※本アプリである日をグループ通知を設定した場合のみカレンダーの日付けが黄色に表示<br>　※カレンダーに予定(SubTitleやCalenderTitle）を入力してもグループ通知を設定しないと表示されません。</li>
                             <li>・純正カレンダーやGoogleカレンダーは3ヶ月先まで同期します</li>
                         </ul>
                     </article>
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-05">
                         <p class="feature-num">05</p>
                         <h3>Mac / iPhone / Apple Watch対応</h3>
                         <div class="feature-shot">
@@ -362,17 +477,18 @@
                             <li>・腕時計でアラームを確認可能</li>
                         </ul>
                     </article>
-                    <article class="feature reveal">
+                    <article class="feature reveal" id="feature-06">
                         <p class="feature-num">06</p>
                         <h3>無料版と有料版</h3>
-                        <div class="feature-shot">
-                            <img src="./shots/s5.png" alt="" width="480" height="960">
+                        <!-- 2枚の画像は 02 と同じ横1列で表示する -->
+                        <div class="feature-shot feature-shot--pair">
+                            <img src="./shots/S5.png" alt="" width="480" height="960">
                             <img src="./shots/CNS10.png" alt="" width="480" height="960">
                         </div>
                         <ul class="detail-list">
                             <li>・無料版は通知グループ2つまで</li>
                             <li>・無料版はサブタイトル手入力はできます。</li>
-                            <li>・通知グループ3つ以上とカレンダー連携は有料版</li>
+                            <li>・買い切り購入で通知グループ3つ以上とカレンダー連携が使用可</li>
                             <li>・買い切り購入。既存購入者も追加料金なし</li>
                             <li>・設定画面（⚙️ボタン）でいつでも有料（150円）に</li>
                         </ul>
@@ -382,32 +498,32 @@
         </section>
 
         <section id="flow">
-            <div class="wrap story">
-                <div class="story-copy reveal">
-                    <p class="section-label">WHO IT IS FOR</p>
-                    <h2 class="section-title">[こんな方におすすめ]</h2>
-                    <ul class="detail-list">
-                        <li>・朝の準備時間に追われている方</li>
-                        <li>・出勤時間に間に合わないことがある方</li>
-                        <li>・平日と休日で異なるスケジュールを持つ方</li>
-                        <li>・仕事とプライベートで別々のルーティーンを持つ方</li>
-                        <li>・複数の生活パターンを管理したい方</li>
-                        <li>・シフトと予定をひとつのカレンダーで確認したい方</li>
-                        <li>・Apple Watchユーザー</li>
-                    </ul>
-                </div>
-                <div class="story-visual reveal">
-                    <div class="hero-glow" aria-hidden="true"></div>
-                    <div class="device-stack">
-                        <img class="device-shot device-shot-main" src="./shots/CSN1.png" alt="" width="480" height="960">
-                        <img class="device-shot device-shot-back" src="./shots/CSN2.png" alt="" width="420" height="840">
+            <div class="wrap">
+                <!-- 見出しは他の欄と同じく横幅いっぱいで中央に置く -->
+                <p class="section-label reveal">WHO IT IS FOR</p>
+                <h2 class="section-title reveal">[こんな方におすすめ]</h2>
+                <div class="story">
+                    <div class="story-copy reveal">
+                        <ul class="detail-list">
+                            <li>・朝の準備時間に追われている方</li>
+                            <li>・出勤時間に間に合わないことがある方</li>
+                            <li>・平日と休日で異なるスケジュールを持つ方</li>
+                            <li>・仕事とプライベートで別々のルーティーンを持つ方</li>
+                            <li>・複数の生活パターンを管理したい方</li>
+                            <li>・シフトと予定をひとつのカレンダーで確認したい方</li>
+                            <li>・Apple Watchユーザー</li>
+                        </ul>
+                    </div>
+                    <div class="story-visual reveal">
+                        <div class="hero-glow" aria-hidden="true"></div>
+                        <div class="device-stack">
+                            <img class="device-shot device-shot-main" src="./shots/CSN1.png" alt="" width="480" height="960">
+                            <img class="device-shot device-shot-back" src="./shots/CSN2.png" alt="" width="420" height="840">
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        o
-
         <section id="privacy">
             <div class="wrap">
                 <p class="section-label reveal">PRIVACY</p>
@@ -437,7 +553,8 @@
                         <br>介護看護シフト通知 CareShiftNotifで<br>毎日を管理しましょう。</h2>
                     <p>大切な予定をカンタン管理しましょう！！</p>
                     <p>iPhone は App Store で公開中です。<br>Android は公開準備中です。</p>
-                    <p class="free-note">無料版はグループ2つまで。<br>3つ以上とカレンダー連携は有料版です。<br>買い切りで、既存購入者も追加料金なし</p>
+                    <p class="free-note">無料版はグループ2つまで。<br>3つ以上とカレンダー連携は有料版です。<br>買い切りで、既存購入者も追加料金なし
+                        <br>まずは無料版でお試しください</p>
                     <div class="btn-row" style="justify-content:center">
                         <a class="btn btn-primary" href="https://apps.apple.com/jp/app/%E8%B5%B7%E3%81%8D%E3%82%84%E3%82%8B%E3%82%B7%E3%83%95%E3%83%88%E9%80%9A%E7%9F%A5-daily-notif/id6743959744">App Store で入手</a>
                     </div>
