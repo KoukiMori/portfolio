@@ -40,7 +40,7 @@ class TopPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String updateDate = '2026/12/2';
+    final String updateDate = '2026/12/23';
     final screenSize = MediaQuery.of(context).size;
     final bgColor = Color.fromARGB(255, 236, 236, 236);
     final double imageScale = 22;

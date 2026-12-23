@@ -13,39 +13,90 @@
         .keep-text {
             white-space: pre-wrap;
         }
-        /* おすすめ欄の白い角丸背景は出さない */
+        /* トップバーの「アプリを入手」は赤い背景にする */
+        
+        .nav-cta {
+            background: var(--accent);
+        }
+        
+        .nav-cta:hover {
+            background: var(--accent-deep);
+        }
+        /* アプリ名は大文字変換せず、CareShiftNotif のまま表示する */
+        
+        .hero-copy .eyebrow {
+            text-transform: none;
+        }
+        /* 対象者の文の上下余白を、他のヒーロー文と同じ 1rem にする */
+        
+        .hero-copy .hero-lead {
+            margin-bottom: 1rem;
+        }
+        
+        .hero-copy .hero-points {
+            margin: 1rem 0;
+        }
+        /* 対象者の一文はオレンジで太字にして目立たせる */
+        
+        .hero-copy .hero-points li {
+            color: #e67a00;
+            font-weight: 700;
+        }
+        /* ABOUT はヒーロー下で、他の欄と同じ横幅いっぱいに広げる */
+        
+        .hero .privacy-note {
+            grid-column: 1 / -1;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        /* スマホでは対象者の文のすぐ下に ABOUT を置く */
+        
+        @media (max-width: 1200px) {
+            .hero-grid .hero-copy {
+                order: 1;
+            }
+            .hero .privacy-note {
+                order: 2;
+            }
+            .hero-visual {
+                order: 3;
+            }
+        }
+        /* おすすめ欄の白い角丸背景は出さない。トップと同じ置き方にする */
         
         .story-visual {
+            position: relative;
             background: transparent;
             border: none;
             border-radius: 0;
             padding: 0;
+            min-height: 420px;
         }
-        /* 前面と背面を1組にして、その組を中央に置く */
+        /* 前面 CSN1、左背面 CSN2 の組を中央に置く */
         
         .hero-visual .device-stack,
         .story-visual .device-stack {
             width: fit-content;
             margin-inline: auto;
-            padding-right: min(72px, 16vw);
+            padding-right: 0;
+            padding-left: min(112px, 24vw);
         }
-        
-        .story-visual .device-stack {
-            min-height: 380px;
-        }
-        
-        .story-visual .device-shot-main {
-            width: min(220px, 62vw);
-        }
+        /* 背面の CSN2 を左へ置き、少し傾ける */
         
         .hero-visual .device-shot-back,
         .story-visual .device-shot-back {
-            right: 0;
-            left: auto;
+            right: auto;
+            left: -40px;
+            transform: rotate(-7deg);
+        }
+        /* おすすめ欄の端末も、トップと同じ幅にする */
+        
+        .story-visual .device-shot-main {
+            width: min(280px, 72vw);
         }
         
         .story-visual .device-shot-back {
-            width: min(176px, 50vw);
+            width: min(230px, 58vw);
         }
         /* 狭い画面でも背面を消さず、トップとおすすめ欄は重ねたままにする */
         
@@ -68,6 +119,13 @@
                 max-width: 100%;
                 height: auto;
             }
+            .feature-shot .shot-side img.shot-base {
+                width: min(220px, 58%);
+            }
+            .feature-shot .shot-side img.shot-icon {
+                width: min(145px, 38%);
+                max-width: none;
+            }
             .feature-body {
                 white-space: normal !important;
             }
@@ -79,7 +137,16 @@
             .story-visual .device-shot-back {
                 display: block;
                 width: min(160px, 48vw);
-                right: 0;
+            }
+            .hero-visual .device-stack,
+            .story-visual .device-stack {
+                padding-right: 0;
+                padding-left: min(72px, 20vw);
+            }
+            .hero-visual .device-shot-back,
+            .story-visual .device-shot-back {
+                right: auto;
+                left: -24px;
             }
             .hero-visual .device-stack,
             .story-visual .device-stack {
@@ -99,6 +166,24 @@
         .detail-list li {
             margin: 0 0 0.35rem;
         }
+        /* Q と A を上下に分けて表示する */
+        
+        .faq-list li {
+            margin: 0 0 1rem;
+        }
+        
+        .faq-q,
+        .faq-a {
+            margin: 0;
+        }
+        
+        .faq-q {
+            font-weight: 700;
+        }
+        
+        .faq-a {
+            margin-top: 0.25rem;
+        }
         /* 先頭の無料版の一文だけ、見出しに近い大きさにする */
         
         .free-hero {
@@ -111,6 +196,30 @@
             font-weight: 700;
             font-size: 1.8rem;
             opacity: 1;
+        }
+        /* 紹介画像は文字入りなので、1枚でも読みやすい幅にする */
+        
+        .feature-shot:not(.feature-shot--pair) img {
+            width: min(320px, 100%);
+        }
+        /* CSN1 の右側で、上下中央にカレンダーアイコンを置く */
+        
+        .shot-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+        }
+        
+        .feature-shot:not(.feature-shot--pair) .shot-side img.shot-base {
+            width: min(280px, 62%);
+        }
+        
+        .feature-shot .shot-side img.shot-icon {
+            width: min(170px, 38%);
+            max-width: none;
+            height: auto;
         }
     </style>
 </head>
@@ -136,28 +245,44 @@
     <main>
         <section class="hero">
             <div class="wrap hero-grid">
-                <div class="reveal">
-                    <p class="eyebrow">Care Shift Notif</p>
+                <div class="hero-copy reveal">
+                    <p class="eyebrow">CareShiftNotif</p>
                     <h1>介護看護シフト通知</h1>
-                    <p class="hero-emphasis">シンプルで使いやすいアラームアプリ</p>
-                    <p class="hero-lead keep-text">起きてやることをリストし<br>通知をグループ化したシンプルな通知アプリ。<br>進行が遅れているか進んでいるかにも使える
-                    </p>
-                    <p class="hero-emphasis free-hero">無料版はグループ2つまで。<br>3つ目からはプレミアムです。<br>まずは無料版でお試しを</p>
+                    <p class="hero-emphasis">出勤前も就寝前も、<br>自分らしく整える毎日のリズム通知</p>
+                    <p class="hero-lead keep-text">勤務ごとにルーティーンをまとめて設定し<br>出勤準備や就寝前を自動でお知らせ。<br>進行が遅れているか進んでいるかも確認できます。</p>
+                    <ul class="hero-points">
+                        <li>看護師、介護士、シフト勤務者、不規則な生活リズムを持つ方</li>
+                    </ul>
+                    <p class="hero-emphasis">無料版はグループ2つまで。<br>グループ3つ以上とカレンダー連携は有料版です。<br>買い切りで既存購入者は追加料金なし</p>
                     <div class="btn-row">
                         <a class="btn btn-primary" href="#get">アプリを入手</a>
                         <a class="btn btn-ghost" href="#features">主な特徴を見る</a>
                     </div>
-                    <ul class="hero-points">
-                        <li>看護師、介護士、シフト勤務者、不規則な生活リズムを持つ方</li>
-                    </ul>
+
                 </div>
                 <div class="hero-visual reveal">
                     <div class="hero-glow" aria-hidden="true"></div>
                     <div class="device-stack">
-                        <img class="device-shot device-shot-main" src="./shots/dn1.PNG" alt="" width="480" height="960">
-                        <img class="device-shot device-shot-back" src="./shots/dn2.PNG" alt="" width="420" height="840">
+                        <img class="device-shot device-shot-main" src="./shots/CSN1.png" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/CSN2.png" alt="" width="420" height="840">
                     </div>
                 </div>
+                <!-- ABOUT をヒーロー下で横幅いっぱいに置く -->
+                <aside class="privacy-note reveal">
+                    <p class="section-label" style="margin-bottom:0.5rem">ABOUT</p>
+                    <h3>大切な予定をカンタン管理しましょう！！</h3>
+                    <ul class="detail-list">
+                        <li>・複数の生活パターンに対応し、平日と休日で異なるスケジュールを持つ方に最適です。</li>
+                        <li>・起きやるリスト通知は、朝の起床時やシフト勤務の予定に合わせて通知をグループ化できるアプリです。</li>
+                        <li>・介護職・看護師・夜勤勤務者など、不規則なスケジュールを持つ方に最適！</li>
+                        <li>・事前に設定した通知グループをカレンダーに反映することが出来ます！！</li>
+                        <li>・シフト確認にも役立ちます。その日の予定などもカレンダーで確認できます。</li>
+                        <li>・純正カレンダーやGoogleカレンダーの予定を、ひとつのカレンダーに連携表示できます。</li>
+                        <li>・予め設定した時刻に通知を送り、進捗情報として確認利用することもあり！！</li>
+                        <li>・起きてスマホやテレビを未過ぎて、ついついやる事を忘れて遅刻しない？？</li>
+                        <li>・事前に時間を設定すれば、iPhoneやApple Watch、Mac等から通知してくれる。</li>
+                    </ul>
+                </aside>
             </div>
         </section>
 
@@ -169,82 +294,90 @@
                 <div class="feature-grid">
                     <article class="feature reveal">
                         <p class="feature-num">01</p>
-                        <h3>ルーティーンをグループ化して一括管理</h3>
-                        <div class="feature-shot feature-shot--pair">
-                            <img src="./shots/dn1.PNG" alt="" width="480" height="960">
-                            <img src="./shots/dn2.PNG" alt="" width="480" height="960">
+                        <h3>勤務ごとにルーティーンをまとめて設定</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/CSN3.png" alt="" width="480" height="960">
+                            <img src="./shots/CSN6.png" alt="" width="480" height="960">
                         </div>
                         <ul class="detail-list">
-                            <li>・平日用、休日用、仕事用など、目的別にグループを作成可能</li>
-                            <li>・各グループ内で複数のアラームを設定可能</li>
+                            <li>・早番、日勤、遅番、夜勤、明けなど、勤務別にグループを作成可能</li>
+                            <li>・グループの追加は「+」ボタンで簡単に</li>
+                            <li>・出勤準備や就寝前も自動でお知らせ</li>
                             <li>・グループごとに一括でON/OFF切り替えが可能</li>
                         </ul>
                     </article>
                     <article class="feature reveal">
                         <p class="feature-num">02</p>
-                        <h3>シンプルで直感的な操作感</h3>
+                        <h3>簡単に通知設定</h3>
                         <div class="feature-shot feature-shot--pair">
-                            <img src="./shots/dn3.PNG" alt="" width="480" height="960">
-                            <img src="./shots/dn4.PNG" alt="" width="480" height="960">
+                            <img src="./shots/CSN5.png" alt="" width="480" height="960">
+                            <img src="./shots/CSN4.png" alt="" width="480" height="960">
                         </div>
                         <ul class="detail-list">
-                            <li>・スワイプで編集・削除が可能</li>
-                            <li>・グループの追加は「+」ボタンで簡単に</li>
-                            <li>・アラームの追加も直感的な操作で設定可能</li>
+                            <li>・グループ内の通知の追加は「+」ボタンで簡単に</li>
+                            <li>・設定したグループ内通知をタップして編集や削除も簡単に</li>
+                            <li>・アラームの追加や停止も直感的な操作で設定可能</li>
+                            <li>・一度設定すれば、あとからオンオフできる</li>
                         </ul>
                     </article>
                     <article class="feature reveal">
                         <p class="feature-num">03</p>
-                        <h3>わかりやすいUI</h3>
+                        <h3>純正カレンダーやGoogleカレンダーが簡単登録</h3>
                         <div class="feature-shot">
-                            <img src="./shots/dn5.PNG" alt="" width="480" height="960">
+                            <div class="shot-side">
+                                <img class="shot-base" src="./shots/CSN2.png" alt="" width="480" height="960">
+                                <img class="shot-icon" src="./shots/calenderIcon.png" alt="" width="300" height="107">
+                            </div>
                         </div>
                         <ul class="detail-list">
-                            <li>・ダークモードで目に優しいデザイン</li>
-                            <li>・グループごとに視覚的に分かりやすい表示</li>
-                            <li>・アラームの状態が一目で分かる表示</li>
+                            <li>・純正カレンダーやGoogleカレンダーに同期します。</li>
+                            <li>・その日の予定なども純正カレンダー、Googleカレンダーと連携表示<br>　※連携同期した予定は本アプリでは変更できません。<br>　※本アプリでグループ通知を設定した場合のみカレンダーの日付けが黄色に表示されません<br>　※カレンダーに予定(SubTitleやCalenderTitle）を入力してもグループ通知を設定しないと表示されません。</li>
+                            <li>・SubTitleは無料でも手入力ができます</li>
                         </ul>
                     </article>
                     <article class="feature reveal">
                         <p class="feature-num">04</p>
-                        <h3>カレンダーで予定を把握</h3>
-                        <div class="feature-shot feature-shot--pair">
-                            <img src="./shots/notif01.png" alt="" width="480" height="960">
-                            <img src="./shots/notif02.png" alt="" width="480" height="960">
+                        <h3>いつもの予定をひとつのカレンダーに</h3>
+                        <div class="feature-shot">
+                            <!-- CSN9 は CSN8 と同じ端末サイズに揃える -->
+                            <img src="./shots/CSN9.png" alt="" width="434" height="900">
+                            <img src="./shots/CSN8.png" alt="" width="434" height="900">
                         </div>
                         <ul class="detail-list">
-                            <li>・サブタイトルを追加して、特定のイベントを表示するようにしました。</li>
-                            <li>・カレンダー下には明日の予定とサブタイトルを表示してイベントがわかる！！</li>
-                            <li>・サブタイトルがある場合にはカレンダーの日にちが黄色く表示します。</li>
+                            <li>・サブタイトルを追加して、特定のイベントを表示</li>
+                            <li>・カレンダー下に今日と明日の予定を表示</li>
+                            <li>・予定がある日はカレンダーの日にちが黄色く表示<br>　※連携同期した予定は本アプリでは変更できません。<br>　※本アプリでグループ通知を設定した場合のみカレンダーの日付けが黄色に表示されません<br>　※カレンダーに予定(SubTitleやCalenderTitle）を入力してもグループ通知を設定しないと表示されません。</li>
+                            <li>・純正カレンダーやGoogleカレンダーは3ヶ月先まで同期します</li>
                         </ul>
                     </article>
                     <article class="feature reveal">
                         <p class="feature-num">05</p>
-                        <h3>Apple Watch対応</h3>
+                        <h3>Mac / iPhone / Apple Watch対応</h3>
                         <div class="feature-shot">
                             <img src="./shots/dn6.jpg" alt="" width="480" height="960">
                         </div>
                         <ul class="detail-list">
-                            <li>・iPhoneと連携してApple Watchにも通知を送信</li>
+                            <li>・設定した細かな通知が届く</li>
+                            <li>・ルーティンが遅れているかを確認できる</li>
                             <li>・腕時計でアラームを確認可能</li>
-                            <li>・通知の管理がより便利に</li>
+                        </ul>
+                    </article>
+                    <article class="feature reveal">
+                        <p class="feature-num">06</p>
+                        <h3>無料版と有料版</h3>
+                        <div class="feature-shot">
+                            <img src="./shots/s5.png" alt="" width="480" height="960">
+                            <img src="./shots/CNS10.png" alt="" width="480" height="960">
+                        </div>
+                        <ul class="detail-list">
+                            <li>・無料版は通知グループ2つまで</li>
+                            <li>・無料版はサブタイトル手入力はできます。</li>
+                            <li>・通知グループ3つ以上とカレンダー連携は有料版</li>
+                            <li>・買い切り購入。既存購入者も追加料金なし</li>
+                            <li>・設定画面（⚙️ボタン）でいつでも有料（150円）に</li>
                         </ul>
                     </article>
                 </div>
-                <aside class="privacy-note reveal">
-                    <p class="section-label" style="margin-bottom:0.5rem">ABOUT</p>
-                    <h3>大切な予定をカンタン管理しましょう！！</h3>
-                    <ul class="detail-list">
-                        <li>・複数の生活パターンに対応し、平日と休日で異なるスケジュールを持つ方に最適です。</li>
-                        <li>・起きやるリスト通知は、朝の起床時やシフト勤務の予定に合わせて通知をグループ化できるアプリです。</li>
-                        <li>・介護職・看護師・夜勤勤務者など、不規則なスケジュールを持つ方に最適！</li>
-                        <li>・事前に設定した通知グループをカレンダーに反映することが出来ます！！</li>
-                        <li>・シフト確認にも役立ちます。</li>
-                        <li>・予め設定した時刻に通知を送り、進捗情報として確認利用することもあり！！</li>
-                        <li>・起きてスマホやテレビを未過ぎて、ついついやる事を忘れて遅刻しない？？</li>
-                        <li>・事前に時間を設定すれば、iPhoneやApple Watch、Mac等から通知してくれる。</li>
-                    </ul>
-                </aside>
             </div>
         </section>
 
@@ -259,30 +392,21 @@
                         <li>・平日と休日で異なるスケジュールを持つ方</li>
                         <li>・仕事とプライベートで別々のルーティーンを持つ方</li>
                         <li>・複数の生活パターンを管理したい方</li>
+                        <li>・シフトと予定をひとつのカレンダーで確認したい方</li>
                         <li>・Apple Watchユーザー</li>
                     </ul>
                 </div>
                 <div class="story-visual reveal">
+                    <div class="hero-glow" aria-hidden="true"></div>
                     <div class="device-stack">
-                        <img class="device-shot device-shot-main" src="./shots/dn1.PNG" alt="" width="480" height="960">
-                        <img class="device-shot device-shot-back" src="./shots/dn2.PNG" alt="" width="420" height="840">
+                        <img class="device-shot device-shot-main" src="./shots/CSN1.png" alt="" width="480" height="960">
+                        <img class="device-shot device-shot-back" src="./shots/CSN2.png" alt="" width="420" height="840">
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="detail">
-            <div class="wrap">
-                <p class="section-label reveal">DETAILS</p>
-                <h2 class="section-title reveal">[細かな詳細]</h2>
-                <ul class="detail-list">
-                    <li>アラームが鳴らない場合はどうすればいいですか？<br>デバイスの設定で通知が有効になっているかご確認ください。</li>
-                    <li>Apple Watchでの通知はどのように機能しますか？<br>通知はペアリングされたApple Watchに自動的に送信されます。</li>
-                    <li>グループはどのように管理しますか？<br>左にスワイプして編集、右にスワイプしてグループを削除します。また、グループをまとめてオン/オフを切り替えることもできます。</li>
-                    <li>対応端末は？<br>iPhone は App Store で公開中です。Android は公開準備中です。</li>
-                </ul>
-            </div>
-        </section>
+        o
 
         <section id="privacy">
             <div class="wrap">
@@ -296,12 +420,12 @@
                 </ul>
                 <ul class="detail-list">
                     <li>1. はじめに<br>介護看護シフト通知 CareShiftNotif（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。</li>
-                    <li>2. 収集する情報<br>・アラーム設定情報（時刻、タイトル）<br>・アプリの使用状況データ（クラッシュレポート）</li>
-                    <li>3. 情報の使用方法<br>・アラーム機能の提供<br>・アプリの改善とバグ修正<br>・ユーザーサポートの提供</li>
-                    <li>4. データの保存<br>アラーム設定情報は、デバイス内にのみ保存され、クラウドには保存されません。</li>
-                    <li>5. 権限の使用<br>・通知権限：アラーム通知の送信</li>
+                    <li>2. 収集する情報<br>・アラーム設定情報（時刻、タイトル）<br>・カレンダーに登録したシフトとサブタイトル<br>・アプリの使用状況データ（クラッシュレポート）</li>
+                    <li>3. 情報の使用方法<br>・アラーム機能の提供<br>・カレンダー表示と連携<br>・アプリの改善とバグ修正<br>・ユーザーサポートの提供</li>
+                    <li>4. データの保存<br>アラーム設定情報とカレンダー情報は、デバイス内にのみ保存され、クラウドには保存されません。</li>
+                    <li>5. 権限の使用<br>・通知権限：アラーム通知の送信<br>・カレンダー権限：純正カレンダー・Googleカレンダーの予定表示と連携</li>
                     <li>6. お問い合わせ<br>jieihal090310@gmail.com</li>
-                    <li>7. 変更履歴<br>2024年3月24日：初版作成</li>
+                    <li>7. 変更履歴<br>2024年3月24日：初版作成<br>2026年12月23日：カレンダー連携の記載を追加</li>
                 </ul>
             </div>
         </section>
@@ -313,7 +437,7 @@
                         <br>介護看護シフト通知 CareShiftNotifで<br>毎日を管理しましょう。</h2>
                     <p>大切な予定をカンタン管理しましょう！！</p>
                     <p>iPhone は App Store で公開中です。<br>Android は公開準備中です。</p>
-                    <p class="free-note">無料版はグループ2つまで。<br>3つ目からはプレミアムです。</p>
+                    <p class="free-note">無料版はグループ2つまで。<br>3つ以上とカレンダー連携は有料版です。<br>買い切りで、既存購入者も追加料金なし</p>
                     <div class="btn-row" style="justify-content:center">
                         <a class="btn btn-primary" href="https://apps.apple.com/jp/app/%E8%B5%B7%E3%81%8D%E3%82%84%E3%82%8B%E3%82%B7%E3%83%95%E3%83%88%E9%80%9A%E7%9F%A5-daily-notif/id6743959744">App Store で入手</a>
                     </div>
